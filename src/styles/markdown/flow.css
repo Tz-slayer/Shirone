@@ -1,0 +1,125 @@
+/* Screenshot flows respond to their own available width (including inside Steps). */
+.custom-md .m3-flow {
+	container-type: inline-size;
+	margin-block: var(--m3e-space-4);
+	min-width: 0;
+}
+
+.custom-md .m3-flow .m3-flow__list {
+	--flow-gap: 2.5rem;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--flow-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.custom-md .m3-flow .m3-flow__item {
+	position: relative;
+	min-width: 0;
+	max-width: 18rem;
+	width: 100%;
+	justify-self: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.custom-md .m3-flow .m3-flow__caption {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--m3e-space-2);
+	min-height: 2.75rem;
+	margin: 0 0 var(--m3e-space-2);
+	color: var(--on-surface);
+	font: var(--m3e-type-body-large);
+	font-weight: 500;
+	overflow-wrap: anywhere;
+}
+
+.custom-md .m3-flow .m3-flow__index {
+	flex: 0 0 1.75rem;
+	height: 1.75rem;
+	display: grid;
+	place-items: center;
+	border-radius: var(--shape-corner-full);
+	background: var(--secondary-container);
+	color: var(--on-secondary-container);
+	font: var(--m3e-type-label-large);
+	font-weight: 700;
+}
+
+.custom-md .m3-flow .m3-flow__label {
+	min-width: 0;
+}
+
+.custom-md .m3-flow .image-grid__link {
+	background: var(--surface-container);
+	border: 1px solid var(--outline-variant);
+	box-sizing: border-box;
+}
+
+.custom-md .m3-flow .image-grid__link:hover > img {
+	transform: none;
+}
+
+/* Draw a substantial directional arrow without relying on font glyphs. */
+.custom-md .m3-flow .m3-flow__arrow {
+	position: absolute;
+	left: 50%;
+	bottom: calc(var(--flow-gap) / -2);
+	width: 1.5rem;
+	height: 1.5rem;
+	background: var(--on-surface-variant);
+	clip-path: polygon(0 42%, 64% 42%, 43% 20%, 55% 8%, 100% 50%, 55% 92%, 43% 80%, 64% 58%, 0 58%);
+	transform: translate(-50%, 50%) rotate(90deg);
+	pointer-events: none;
+}
+
+@container (min-width: 22rem) {
+	.custom-md .m3-flow .m3-flow__list[data-count="2"] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.custom-md .m3-flow .m3-flow__list[data-count="2"] .m3-flow__item {
+		max-width: none;
+	}
+	.custom-md .m3-flow .m3-flow__list[data-count="2"] .m3-flow__arrow {
+		left: auto;
+		right: calc(var(--flow-gap) / -2);
+		top: 50%;
+		bottom: auto;
+		transform: translate(50%, -50%);
+	}
+}
+@container (min-width: 33rem) {
+	.custom-md .m3-flow .m3-flow__list[data-count="3"] {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.custom-md .m3-flow .m3-flow__list[data-count="3"] .m3-flow__item {
+		max-width: none;
+	}
+	.custom-md .m3-flow .m3-flow__list[data-count="3"] .m3-flow__arrow {
+		left: auto;
+		right: calc(var(--flow-gap) / -2);
+		top: 50%;
+		bottom: auto;
+		transform: translate(50%, -50%);
+	}
+}
+@container (min-width: 44rem) {
+	.custom-md .m3-flow .m3-flow__list[data-count="4"] {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	.custom-md .m3-flow .m3-flow__list[data-count="4"] .m3-flow__item {
+		max-width: none;
+	}
+	.custom-md .m3-flow .m3-flow__list[data-count="4"] .m3-flow__arrow {
+		left: auto;
+		right: calc(var(--flow-gap) / -2);
+		top: 50%;
+		bottom: auto;
+		transform: translate(50%, -50%);
+	}
+}

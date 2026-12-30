@@ -16,7 +16,7 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  * 3. "mixed"：首屏立即展示本地动态，后台拉取 Memos 并与本地条目按置顶 + 时间合并排序。
  */
 export const momentsConfig: MomentsConfig = withUserConfig("moments", {
-	enable: true,
+	enable: false,
 	title: "$t:moments",
 	description: "$t:momentsBanner",
 	provider: "local",

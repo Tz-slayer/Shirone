@@ -1,0 +1,45 @@
+---
+import Card from "@components/atoms/display/Card.svelte";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getListedPostsList } from "@utils/content-utils";
+import { getPostUrl } from "@utils/url-utils";
+
+const category = "防止老年痴呆";
+const guides = (await getListedPostsList()).filter(
+	(post) => post.data.category === category,
+);
+---
+<MainGridLayout title={category} description="给长辈的智能设备使用指南" page="categories">
+    <Card color="var(--card-bg)" radius="l" class="p-6 lg:p-8 relative w-full">
+        <section class="senior-guides" aria-labelledby="guide-title">
+            <header class="guide-heading">
+                <p class="guide-kicker">数字生活 · 智能设备教程</p>
+                <h1 id="guide-title">{category}</h1>
+                <p class="guide-intro">给不太熟悉智能设备的长辈。慢慢学，一步一步来。</p>
+            </header>
+            <h2 class="guide-section-title">全部教程</h2>
+            {guides.length ? <ul class="guide-list">
+                {guides.map((guide) => <li><a class="guide-link m3-state-layer" href={getPostUrl(guide)}>
+                    <div class="guide-text"><span class="guide-title">{guide.data.title}</span>{guide.data.description && <span class="guide-description">{guide.data.description}</span>}</div>
+                    <span class="guide-arrow" aria-hidden="true">›</span>
+                </a></li>)}
+            </ul> : <p class="guide-intro">教程正在整理中。</p>}
+        </section>
+    </Card>
+</MainGridLayout>
+<style>
+    .senior-guides {color:var(--on-surface); line-height:1.65;}
+    .guide-heading {margin-bottom:2rem;}
+    .guide-kicker {color:var(--primary);font-weight:600;font-size:1rem;margin:0 0 .65rem;}
+    h1 {font-size:clamp(1.85rem,4vw,2.5rem);font-weight:700;line-height:1.25;margin:0 0 .8rem;overflow-wrap:anywhere;}
+    .guide-intro {font-size:1.12rem;color:var(--on-surface-variant);margin:0;}
+    .guide-section-title {font-size:1.25rem;font-weight:650;margin:0 0 1rem;}
+    .guide-list {list-style:none;padding:0;margin:0;display:grid;gap:.65rem;}
+    .guide-link {display:flex;align-items:center;gap:1rem;justify-content:space-between;min-height:4.5rem;padding:1rem 1.15rem;border-radius:var(--shape-corner-l);background:var(--surface-container-low);color:var(--on-surface);text-decoration:none;--m3e-state-color:var(--on-surface);}
+    .guide-link:focus-visible {outline:3px solid var(--primary);outline-offset:3px;}
+    .guide-text {display:flex;flex-direction:column;gap:.25rem;min-width:0;}
+    .guide-title {font-size:1.15rem;font-weight:650;line-height:1.5;overflow-wrap:anywhere;}
+    .guide-description {font-size:1rem;line-height:1.65;color:var(--on-surface-variant);overflow-wrap:anywhere;}
+    .guide-arrow {font-size:2rem;line-height:1;flex:none;color:var(--primary);}
+    @media(max-width:480px){.guide-link{padding:.85rem;gap:.5rem}.guide-title{font-size:1.07rem}}
+</style>

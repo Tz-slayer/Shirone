@@ -77,3 +77,11 @@ artifacts/lighthouse/*
 
 # generated AI skills plugin packages
 artifacts/shirone-ai-*
+
+# Demo audio is not distributed with this personal blog.
+/public/assets/audio/
+/public/assets/music/url/
+
+# Local environment overrides
+.env.*
+!.env.example

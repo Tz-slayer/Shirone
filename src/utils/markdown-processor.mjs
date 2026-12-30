@@ -22,6 +22,7 @@ import {
 	FieldGroupComponent,
 } from "../plugins/markdown/containers/rehype-fields.mjs";
 import { FileTreeComponent } from "../plugins/markdown/containers/rehype-file-tree.mjs";
+import { FlowComponent } from "../plugins/markdown/containers/rehype-flow.mjs";
 import {
 	OptionGroupsComponent,
 	rehypeOptionGroupIds,
@@ -145,6 +146,7 @@ export const siteRehypePlugins = [
 					),
 				"code-tree": CodeTreeComponent,
 				steps: StepsComponent,
+				flow: FlowComponent,
 				github: GithubCardComponent,
 				grid: ImageGridComponent,
 				note: (x, y) => AdmonitionComponent(x, y, "note"),

@@ -1,3 +1,32 @@
+# tz-slayer 的个人博客
+
+站点：[blog.zhentao.cloud](https://blog.zhentao.cloud/)
+
+本项目基于 [Shirone](https://github.com/LyraVoid/Shirone) 二次开发（上游基准 `c71431d`），保留原作者版权声明和 MIT 许可证。此仓库是独立的干净源码版本，不包含上游示例音频或旧媒体历史。
+
+- Node.js 26.13.0+，pnpm 11.28.2
+- `pnpm install --frozen-lockfile` 安装依赖，`pnpm dev` 本地预览，`pnpm build` 生成静态站点。
+- 文章位于 `src/content/posts/`，`draft: true` 不会发布到博客，但源码仍然可见。
+- 教程图片流程语法见 [Flow 使用说明](docs/screenshot-flow.md)。
+
+## 分支与上游更新
+
+- `main`：官方 Shirone 的代码镜像，过滤示例音视频与上游自动化工作流。
+- `blog`（默认分支）：个人文章、站点配置、Flow 组件与博客构建流程。
+
+日常在 `blog` 分支修改、提交并 `git push`。官方更新时，在干净的 `blog` 工作区执行：
+
+```bash
+python scripts/sync-upstream.py
+git merge main
+# 解决可能出现的冲突并测试
+git push origin main blog
+```
+
+同步脚本只更新本地 `main`，不覆盖或自动合并个人改动。它拉取官方提交与树，构造过滤后的代码镜像，并记录对应的官方提交。不要直接将原始上游历史合并到公开分支。
+
+---
+
 <div align="center">
 
 <img src="./public/logo/icon.webp" width="88" height="88" alt="Shirone logo" />

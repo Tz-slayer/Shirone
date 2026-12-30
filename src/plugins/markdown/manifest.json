@@ -53,6 +53,11 @@
 			"styles": ["src/styles/markdown/fields.css"]
 		},
 		{
+			"id": "flow",
+			"syntaxes": ["flow"],
+			"styles": ["src/styles/markdown/flow.css"]
+		},
+		{
 			"id": "github-card",
 			"syntaxes": ["github-card"],
 			"styles": ["src/styles/markdown/github-card.css"]
@@ -856,6 +861,45 @@
 			"notes": [
 				"目录名尾随 / 表示该目录初始折叠。",
 				"条目前缀 ++ 或 -- 表示新增或删除，# 后文本表示行尾注解。"
+			]
+		},
+		{
+			"id": "flow",
+			"name": "Screenshot Flow",
+			"status": "stable",
+			"category": "container",
+			"source": "shirone",
+			"summary": "将一组截图排成带编号和箭头的响应式操作流程。",
+			"forms": [
+				{
+					"kind": "container-directive",
+					"pattern": ":::flow ... :::",
+					"example": ":::flow\n![点击文件](./download.png)\n![点击保存](./save.png)\n:::"
+				}
+			],
+			"attributes": [
+				{
+					"name": "aspect",
+					"required": false,
+					"values": "positive width / height ratio",
+					"default": "9/16"
+				}
+			],
+			"implementation": [
+				"src/plugins/markdown/containers/rehype-flow.mjs",
+				"src/plugins/rehype-component-image-grid.mjs"
+			],
+			"registeredIn": "src/utils/markdown-processor.mjs",
+			"styles": ["src/styles/markdown/flow.css"],
+			"runtime": {
+				"mode": "none",
+				"modules": [],
+				"network": []
+			},
+			"docs": ["docs/screenshot-flow.md"],
+			"tests": ["tests/plugins/markdown/containers/flow.test.mjs"],
+			"notes": [
+				"复用原生图片画廊灯箱与图片资产管线；容器宽度不足时纵向排列；嵌套 Steps 时外层使用四个冒号。"
 			]
 		},
 		{

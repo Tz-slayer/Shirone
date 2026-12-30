@@ -33,7 +33,7 @@ import {
  *    - 示例：
  *      provider: "local",
  *      parseMetadata: true,
- *      showLyrics: true,
+ *      showLyrics: false,
  *    - 将音频放到 public/music/demo.mp3，在 musicTracks 中添加 { source: "/music/demo.mp3" }。
  *      不自动扫描目录。若显式设置 tracks（包括空数组），它会替代 musicTracks。
  *
@@ -70,7 +70,7 @@ import {
  *    - 特点：先展示本地曲目，按 preload 策略请求远端歌单，就绪后按 ID 去重并追加；
  *            在线请求失败时保留已有本地曲目。和 local 一样，显式填写 tracks 会覆盖本地清单。
  *    - 示例：
- *      provider: "mixed",
+ *      provider: "local",
  *      meting: { server: "netease", type: "playlist", id: "14164869977" }
  *
  * 【歌词与翻译】
@@ -82,8 +82,9 @@ import {
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export const musicConfig: MusicConfig = withUserConfig("music", {
-	enable: true,
-	provider: "mixed",
+	enable: false,
+	provider: "local",
+	tracks: [],
 	// 默认关闭。开启后仅解析 public 内已登记的音频；只填 source 即可，手填字段优先。
 	parseMetadata: false,
 	// 省略时关闭。有来源才显示入口；同名 .lrc 可独立使用，内嵌歌词还需开启 parseMetadata。

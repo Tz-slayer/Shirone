@@ -127,6 +127,10 @@ export function remarkFeatureProbes() {
 			if (node.type === "abbreviation") {
 				syntaxes.add("abbreviation");
 			}
+			if (node.type === "containerDirective" && node.name === "flow") {
+				syntaxes.add("flow");
+				syntaxes.add("image-grid");
+			}
 			if (node.type === "containerDirective" && node.name === "grid") {
 				syntaxes.add("image-grid");
 			}
