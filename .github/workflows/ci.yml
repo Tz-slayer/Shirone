@@ -12,16 +12,18 @@ permissions:
 
 concurrency:
   group: blog-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       CI: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           run_install: false
@@ -33,3 +35,31 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: node --test tests/plugins/markdown/containers/flow.test.mjs tests/plugins/markdown/containers/steps.test.mjs tests/plugins/markdown/feature-probes.test.mjs tests/plugins/image-grid.test.mjs tests/utils/markdown-assets.test.mjs
       - run: pnpm build
+      - name: Deploy static site to VPS
+        if: github.ref == 'refs/heads/blog' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          BLOG_DEPLOY_HOST: ${{ secrets.BLOG_DEPLOY_HOST }}
+          BLOG_DEPLOY_USER: ${{ secrets.BLOG_DEPLOY_USER }}
+          BLOG_DEPLOY_SSH_KEY: ${{ secrets.BLOG_DEPLOY_SSH_KEY }}
+          BLOG_DEPLOY_KNOWN_HOSTS: ${{ secrets.BLOG_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$key_dir"' EXIT
+          printf '%s\n' "$BLOG_DEPLOY_SSH_KEY" > "$key_dir/deploy_key"
+          printf '%s\n' "$BLOG_DEPLOY_KNOWN_HOSTS" > "$key_dir/known_hosts"
+          tar -C dist -czf - . | ssh -T \
+            -i "$key_dir/deploy_key" \
+            -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 \
+            -o UserKnownHostsFile="$key_dir/known_hosts" -o ConnectTimeout=20 \
+            "$BLOG_DEPLOY_USER@$BLOG_DEPLOY_HOST" \
+            "deploy $GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT"
+      - name: Verify public deployment
+        if: github.ref == 'refs/heads/blog' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 3 --max-time 20 \
+            "https://blog.zhentao.cloud/_deployment.json?commit=$GITHUB_SHA" | \
+            jq -e --arg sha "$GITHUB_SHA" '.commit == $sha'

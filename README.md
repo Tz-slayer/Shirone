@@ -9,6 +9,12 @@
 - 文章位于 `src/content/posts/`，`draft: true` 不会发布到博客，但源码仍然可见。
 - 教程图片流程语法见 [Flow 使用说明](docs/screenshot-flow.md)。
 
+## 自动部署
+
+推送到 `blog` 后，GitHub Actions 自动测试、构建并将静态产物发布到 VPS。PR 和 `main` 不会部署。专用 SSH 密钥存储在 Actions Secrets，服务端固定命令仅能接收博客静态文件；更新前备份，健康检查失败回滚。重新部署可在 Actions 中手动运行 Blog build。
+
+首篇教程的截图与站点一起托管，长辈访问时不依赖 GitHub 图床。
+
 ## 分支与上游更新
 
 - `main`：官方 Shirone 的代码镜像，过滤示例音视频与上游自动化工作流。

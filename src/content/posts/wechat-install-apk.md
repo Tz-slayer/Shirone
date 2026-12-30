@@ -4,7 +4,7 @@ published: 2026-12-30
 description: "安卓手机收到 APK 安装包后，怎样安装到手机上。"
 category: 防止老年痴呆
 tags: [手机, 微信, 应用安装]
-draft: true
+draft: false
 ---
 
 本教程适用于安卓手机，以小米手机安装 RustDesk 为例。
@@ -15,7 +15,7 @@ draft: true
 
 微信收到的安装包，文件名可能以 `.apk` 或 `.apk.1` 结尾。
 
-![微信收到的安装包](https://raw.githubusercontent.com/Tz-slayer/image-bed/master/markdown20261230182157172.png)
+![微信收到的安装包](/images/tutorials/wechat-install-apk/received-package.png)
 
 ::::steps{title="安装步骤"}
 
@@ -26,9 +26,9 @@ draft: true
    3. **点击保存**：把安装包保存到手机。
 
    :::flow
-   ![点击安装包](https://raw.githubusercontent.com/Tz-slayer/image-bed/master/markdown20261230182508473.png)
-   ![点击右上角三个点](https://raw.githubusercontent.com/Tz-slayer/image-bed/master/markdown20261230182622438.png)
-   ![点击保存](https://raw.githubusercontent.com/Tz-slayer/image-bed/master/markdown20261230182719957.png)
+   ![点击安装包](/images/tutorials/wechat-install-apk/tap-package.png)
+   ![点击右上角三个点](/images/tutorials/wechat-install-apk/open-menu.png)
+   ![点击保存](/images/tutorials/wechat-install-apk/save.png)
    :::
 
 2. **打开安装包**
@@ -36,7 +36,7 @@ draft: true
    打开手机自带的「文件管理」，进入「最近」，找到刚刚保存的安装包，直接点击即可。通常不需要重命名。
 
    :::flow
-   ![点击安装包](https://raw.githubusercontent.com/Tz-slayer/image-bed/master/markdown20261230182928004.png)
+   ![点击安装包](/images/tutorials/wechat-install-apk/file-manager.png)
    :::
 
 3. **安装应用**
@@ -49,9 +49,9 @@ draft: true
    3. **点击仍然安装**。
 
    :::flow
-   ![勾选已了解](https://raw.githubusercontent.com/Tz-slayer/image-bed/master/markdown20261230183745158.png)
-   ![点击继续安装](https://raw.githubusercontent.com/Tz-slayer/image-bed/master/markdown20261230183910889.png)
-   ![点击仍然安装](https://raw.githubusercontent.com/Tz-slayer/image-bed/master/markdown20261230184006667.png)
+   ![勾选已了解](/images/tutorials/wechat-install-apk/confirm-unverified.png)
+   ![点击继续安装](/images/tutorials/wechat-install-apk/continue-install.png)
+   ![点击仍然安装](/images/tutorials/wechat-install-apk/confirm-install.png)
    :::
 
    如果手机提示病毒、木马或其他明确的危险警告，请直接取消安装。
@@ -61,7 +61,7 @@ draft: true
    等待安装完成，点击「完成」，回到手机桌面即可找到新安装的应用。
 
    :::flow
-   ![点击完成](https://raw.githubusercontent.com/Tz-slayer/image-bed/master/markdown20261230184054750.png)
+   ![点击完成](/images/tutorials/wechat-install-apk/complete.png)
    :::
 
 ::::
